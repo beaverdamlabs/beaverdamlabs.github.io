@@ -1,6 +1,6 @@
 # One entry per project. The order here is the order on the site.
 # status: active, shipped, archived or idea
-# home:   optional, false keeps an active project off Home
+# home:   optional, false keeps an active or shipped project off Home
 # links:  optional list of { label, url }
 - id: tattoo
   name: tattoo
