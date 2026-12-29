@@ -10,6 +10,7 @@ const projects = defineCollection({
     description: z.string(),
     status: z.enum(['active', 'shipped', 'archived', 'idea']),
     year: z.number().int(),
+    home: z.boolean().default(true),
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
   }),
 });

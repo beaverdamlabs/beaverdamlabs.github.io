@@ -1,5 +1,6 @@
 # One entry per project. The order here is the order on the site.
 # status: active, shipped, archived or idea
+# home:   optional, false keeps an active project off Home
 # links:  optional list of { label, url }
 - id: tattoo
   name: tattoo
@@ -12,6 +13,7 @@
   description: The shortest walk through a store for a shopping list.
   status: active
   year: 2026
+  home: false
   links:
     - { label: Source, url: https://github.com/beaverdamlabs/aislepath }
 - id: stargazr

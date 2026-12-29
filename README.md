@@ -15,7 +15,8 @@ pnpm build      # builds to dist/
 
 ## Add a project
 
-Add an entry to `src/data/projects.yaml`. Home lists the active ones; Projects lists all.
+Add an entry to `src/data/projects.yaml`. Home lists the active ones, except those with
+`home: false`; Projects lists all.
 
 ## Write a note
 

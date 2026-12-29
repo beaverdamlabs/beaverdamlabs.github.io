@@ -6,7 +6,7 @@ import NoteList from '../components/NoteList.astro';
 import { getNotes } from '../lib/notes';
 import { getProjects } from '../lib/projects';
 
-const projects = (await getProjects()).filter(({ data }) => data.status === 'active');
+const projects = (await getProjects()).filter(({ data }) => data.status === 'active' && data.home);
 const notes = (await getNotes()).slice(0, 2);
 ---
 <Base home>
