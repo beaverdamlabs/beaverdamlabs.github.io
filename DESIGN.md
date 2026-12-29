@@ -7,28 +7,34 @@ Earlier directions and why they were dropped are in this file's git history.
 
 ## Principles
 
-1. **One idea: the pond.** A lodge on still water. It is the only illustration, and its
-   waterline is the one line that carries through the site.
-2. **The beaver appears once,** as the mark in the header.
-3. **Say it plainly.** No wordplay, no field-guide labels, no slogans.
-4. **No color** beyond the paper, the ink and three warm grays.
-5. **Nothing decorative moves,** except the water.
+1. **One idea: the pond.** A beaver lodge on still water. The top of Home is above the
+   surface; everything below the waterline is under it.
+2. **The waterline carries through.** It becomes the rule under the menu on other pages.
+3. **The beaver appears once,** as the mark in the header.
+4. **Say it plainly.** No wordplay, no field-guide labels, no slogans.
+5. **Drawings are thin line work,** in the hand of the mark. Projects on Home get one each,
+   at equal size.
+6. **Nothing decorative moves,** except the water.
 
 ## Color
 
 Paper and ink are sampled from the logo artwork, and swap in dark mode. Light and dark
 follow the visitor's system setting.
 
+Sky and water also follow the visitor's clock, from morning to dusk to night. These are the
+midday values; the rest are in `src/layouts/Base.astro`.
+
 | Token | Use | Light | Dark |
 | --- | --- | --- | --- |
-| `--paper` | Background | `#F4F2EC` | `#161614` |
+| `--paper` | Background, the sky on Home | `#F4F2EC` | `#1E1E1C` |
 | `--ink` | Text, waterline, lodge | `#161614` | `#F4F2EC` |
 | `--quiet` | Secondary text | `#605E57` | `#A19E95` |
-| `--rule` | Hairlines between rows | `#D9D6CC` | `#363530` |
-| `--water` | Moving water | `#8E8B81` | `#7C7A71` |
+| `--deep` | Water, darker toward the bottom | `#1A2731` | `#0D1216` |
+| `--foam` | Text and lines under water | `#F1EFE8` | same |
+| `--foam-quiet` | Secondary text under water | `#A9AFB6` | same |
+| `--rule` | Hairlines: 13% ink on paper, 22% foam on water | | |
 
-Contrast on paper: ink 16.2:1 in both modes, quiet 5.8:1 light and 6.8:1 dark.
-`--rule` and `--water` are never used for text.
+Secondary text keeps at least 5.0:1 at every hour. `--rule` is never used for text.
 
 ## Type
 
@@ -62,12 +68,13 @@ headings, none on text.
   stands to the right of the home page sentence instead of under it.
 - Home: projects sit side by side at equal size, then the newest note with its first
   paragraph.
-- Pond: the full width of the window, 448 px tall, 320 px below 960 px. The waterline sits at 40% of its height.
+- Pond: the full width of the window, 448 px tall, 320 px below 960 px. The
+  waterline sits at 40% of its height.
 
 ## Lines
 
-- 1.6 px: the waterline, the lodge, the bar beside a quotation. The mark's own weight.
-- 1.1 px: the lodge's reflection. 1 px: hairlines and moving water.
+- 1.6 px: the waterline, project drawings, the bar beside a quotation. The mark's own weight.
+- 1.15 px: the lodge's sticks, 0.9 px on phones. 1.1 px: its reflection, drawing details. 1 px: hairlines and moving water.
 
 ## Links and focus
 
@@ -81,8 +88,8 @@ headings, none on text.
 - **The pond.** Fine lines spread out from the lodge and draw back over 12 seconds.
   Moving the pointer leaves a soft wake; a press makes a slow swell. Nothing splashes.
   It fades in over 3.5 seconds and stops when off screen.
-- **Between pages.** Leaving home, the lodge sinks (0.42 s) and its waterline rises to
-  become the rule under the menu (0.55 s). Going home reverses it. Other pages
+- **Between pages.** Leaving home, the text fades, the lodge and water draw in to the
+  waterline (0.42 s), and the line rises to become the rule under the menu (0.55 s). Going home reverses it. Other pages
   cross-fade in 0.25 s. Browsers without cross-page transitions simply load the page.
 - **Pause.** The pond always has a Pause button, because it moves by itself.
 - **Reduced motion.** The pond is a still drawing and pages change without animation.

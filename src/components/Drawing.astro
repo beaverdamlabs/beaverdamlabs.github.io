@@ -1,0 +1,59 @@
+---
+// Line drawings for the projects on Home, in the same hand as the lodge.
+import { phase, hatch, label } from '../lib/moon';
+interface Props { of: string }
+const { of } = Astro.props;
+const p = phase(Date.now()), R = 104;
+const stars = [[262, 42, 1.2], [300, 236, 1], [336, 30, 1], [246, 268, 1.4], [398, 262, 1.6], [478, 226, 1], [452, 40, 1.4], [372, 74, 0.9], [490, 120, 0.9], [22, 24, 1.2], [232, 14, 0.9], [330, 288, 0.9], [440, 282, 0.9]];
+const dipper = [[482, 74], [448, 92], [418, 98], [384, 118], [390, 158], [336, 172], [322, 134]];
+const petals = Array.from({ length: 9 }, (_, i) => i * 40);
+---
+{of === 'stargazr' && (
+  <svg class="drawing" viewBox="0 0 504 300" role="img" aria-label={label(p)} data-moon={R}>
+    <g transform="translate(105 150)">
+      <circle r={R} />
+      <path class="moonlight" d={hatch(p, R, 'lit', 4)} />
+    </g>
+    <path class="fine" d={`M${dipper.map((s) => s.join(' ')).join('L')}L${dipper[3].join(' ')}`} />
+    <g class="stars">
+      {dipper.map(([x, y]) => <circle cx={x} cy={y} r="2.6" />)}
+      {stars.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+    </g>
+  </svg>
+)}
+{of === 'tattoo' && (
+  <svg class="drawing" viewBox="0 0 504 300" role="img" aria-label="A booking page on a phone, beside drawings of a flower and a mushroom">
+    <path d="M1 300V48a26 26 0 0 1 26-26H167a26 26 0 0 1 26 26V300" />
+    <circle cx="97" cy="66" r="16" />
+    <path class="fine" d="M66 98H128M52 111H142" />
+    <rect x="28" y="130" width="138" height="114" rx="8" />
+    <path d="M97 230C95 206 98 178 106 148" />
+    <path d="M97 212C79 210 68 200 65 185C82 185 94 195 97 212ZM98 194C116 191 127 180 128 165C112 167 100 177 98 194ZM102 173C88 168 82 159 82 147C94 150 102 161 102 173Z" />
+    <path class="fine" d="M97 212L76 193M98 194L119 174M102 173L88 155" />
+    <path d="M28 300V270a8 8 0 0 1 8-8H158a8 8 0 0 1 8 8V300" />
+    <path class="fine" d="M29 268H165M28 274H166M28 280H166M28 286H166M28 292H166M28 298H166" />
+    <g transform="translate(292 92)">
+      {petals.map((a) => <path d="M0 -13C-13 -28 -10 -48 0 -54C10 -48 13 -28 0 -13Z" transform={`rotate(${a})`} />)}
+      <circle r="11" />
+      <path class="fine" d="M-8 -4H8M-10 0H10M-8 4H8" />
+      <path d="M0 11C9 70 9 145 -6 208" />
+      <path d="M8 128C26 122 40 106 42 86C22 90 10 106 8 128Z" />
+      <path class="fine" d="M8 128L32 98" />
+    </g>
+    <g transform="translate(432 236)">
+      <path d="M-46 -54C-44 -94 -22 -112 0 -112C22 -112 44 -94 46 -54C30 -46 -30 -46 -46 -54Z" />
+      <path d="M-12 -49C-10 -20 -12 20 -18 64M12 -49C10 -20 12 20 18 64" />
+      <path class="fine" d="M-30 -60C-26 -82 -18 -94 -8 -102M-9 -30H9M-10 -20H6M-10 -10H8M-11 0H5" />
+      <circle cx="16" cy="-84" r="6" /><circle cx="-10" cy="-72" r="4" />
+    </g>
+  </svg>
+)}
+<script>
+  import { phase, hatch, label } from '../lib/moon';
+  // The page may have been built days ago, so draw the moon again for today.
+  document.querySelectorAll<SVGElement>('[data-moon]').forEach((moon) => {
+    const p = phase(Date.now());
+    moon.querySelector('.moonlight')!.setAttribute('d', hatch(p, Number(moon.dataset.moon), 'lit', 4));
+    moon.setAttribute('aria-label', label(p));
+  });
+</script>

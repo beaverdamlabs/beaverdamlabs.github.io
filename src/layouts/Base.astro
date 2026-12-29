@@ -35,6 +35,24 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline define:vars={{ dev: import.meta.env.DEV }}>
+      // Light that follows the visitor's clock: hour, sky, dark sky, water, dark water.
+      const sky = [
+        [0, 'E3E4E8', '1A1C24', '141B2B', '0A0D15'], [5, 'E6E5E8', '1C1C25', '191E2E', '0C0E16'],
+        [7, 'F4EEEA', '211F20', '202735', '0F1118'], [10, 'F4F2EC', '1E1E1C', '1A2731', '0D1216'],
+        [15.5, 'F4F2EC', '1E1E1C', '1A2731', '0D1216'], [18, 'F5EADD', '241E1A', '2B222D', '130F13'],
+        [20, 'EADFE1', '1F1B22', '1F1D2F', '0E0D16'], [22, 'E3E4E8', '1A1C24', '141B2B', '0A0D15'], [24, 'E3E4E8', '1A1C24', '141B2B', '0A0D15'],
+      ];
+      const now = new Date(), set = dev && new URLSearchParams(location.search).get('hour');
+      const hour = set ? Number(set) : now.getHours() + now.getMinutes() / 60;
+      const i = Math.max(1, sky.findIndex(([h]) => h >= hour)), a = sky[i - 1], b = sky[i], f = (hour - a[0]) / (b[0] - a[0]);
+      const mix = (n) => '#' + [0, 2, 4].map((k) => {
+        const [x, y] = [a[n], b[n]].map((c) => parseInt(c.slice(k, k + 2), 16));
+        return Math.round(x + (y - x) * f).toString(16).padStart(2, '0');
+      }).join('');
+      ['--day', '--night', '--day-deep', '--night-deep'].forEach((name, n) => document.documentElement.style.setProperty(name, mix(n + 1)));
+      document.querySelectorAll('meta[name=theme-color]').forEach((m, n) => { m.content = mix(n + 1); });
+    </script>
     <script is:inline>
       // Tells the page transition whether we are leaving the pond or returning to it.
       addEventListener('pagereveal', (e) => {

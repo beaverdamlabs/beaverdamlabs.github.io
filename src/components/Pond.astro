@@ -1,9 +1,8 @@
 ---
-// The still drawing is what loads first, and all that shows without JavaScript.
-// The script then takes over the same space with live water.
-import { profile, LODGE_MAX as W, LODGE_RISE, REFLECTION } from '../lib/lodge';
+// The lodge is a drawing. Its still reflection loads first, and is all that shows
+// without JavaScript; the script then puts live water in its place.
+import { profile, sticks, LODGE_MAX as W, LODGE_RISE, REFLECTION } from '../lib/lodge';
 const H = W * LODGE_RISE, D = H * REFLECTION;
-const outline = Array.from({ length: 81 }, (_, i) => `${((W * i) / 80).toFixed(1)} ${(H - H * profile(i / 80)).toFixed(1)}`).join('L');
 const lines = Array.from({ length: 17 }, (_, i) => {
   const y = D * Math.pow((i + 1) / 18, 1.4);
   const inside = Array.from({ length: W + 1 }, (_, x) => x).filter((x) => profile(x / W) * D > y);
@@ -12,7 +11,10 @@ const lines = Array.from({ length: 17 }, (_, i) => {
 ---
 <div class="pond" data-pond>
   <div class="scene" aria-hidden="true">
-    <svg class="lodge" viewBox={`0 0 ${W} ${H}`}><path d={`M${outline}`} /></svg>
+    <svg class="lodge" viewBox={`0 0 ${W} ${H}`}>
+      <clipPath id="above"><rect x="-60" y="-60" width={W + 120} height={H + 60} /></clipPath>
+      <g clip-path="url(#above)">{sticks().map((d) => <path d={d} />)}</g>
+    </svg>
     <svg class="reflection" viewBox={`0 0 ${W} ${D}`}>
       {lines.map((l) => <path d={`M${l.a} ${l.y.toFixed(1)}H${l.b}`} opacity={l.o.toFixed(2)} />)}
     </svg>

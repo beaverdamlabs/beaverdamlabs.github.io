@@ -26,18 +26,24 @@ function start(root: HTMLElement) {
   let CELL = FINE, W = 0, H = 0, horizon = 0, deep = 0, cols = 0;
   let height = new Float32Array(0), speed = new Float32Array(0), damping = new Float32Array(0);
   let lodge = { x: 0, w: 0, h: 0 };
-  let ink = '', water = '';
+  let ink = '', water = '', foam = '';
   let t = 0, last = 0, owed = 0, raf = 0, visible = true, held = false;
   let presses: { x: number; y: number; n: number }[] = [];
 
-  const lodgeAt = (x: number) => lodge.h * profile((x - lodge.x) / lodge.w);
+  // Worked out once: the water looks this up thousands of times a frame.
+  const outline = Float32Array.from({ length: 513 }, (_, i) => profile(i / 512));
+  const lodgeAt = (x: number) => {
+    const u = (x - lodge.x) / lodge.w;
+    return u <= 0 || u >= 1 ? 0 : lodge.h * outline[(u * 512) | 0];
+  };
   // The surface is held still where it meets the lodge.
   const shore = (x: number) => smooth(0, 60, Math.abs(x - lodge.x - lodge.w / 2) - lodge.w / 2);
 
   function colors() {
     const s = getComputedStyle(root);
     ink = s.getPropertyValue('--ink').trim();
-    water = s.getPropertyValue('--water').trim();
+    water = s.getPropertyValue('--deep').trim();
+    foam = s.getPropertyValue('--foam').trim();
   }
 
   function size() {
@@ -47,7 +53,7 @@ function start(root: HTMLElement) {
     g!.setTransform(dpr, 0, 0, dpr, 0, 0);
     horizon = Math.round(H * HORIZON) + 0.5;
     deep = H - horizon - 6;
-    // The still drawing sets where the lodge stands.
+    // The drawing sets where the lodge stands.
     const still = root.querySelector('.lodge')!.getBoundingClientRect(), w = still.width;
     lodge = { w, h: w * LODGE_RISE, x: still.left - box.left };
     CELL = Math.max(FINE, W / 300);
@@ -144,23 +150,20 @@ function start(root: HTMLElement) {
 
     g!.clearRect(0, 0, W, H);
     g!.lineJoin = 'round';
-    for (let i = 1; i <= SHADES; i++) {
-      g!.globalAlpha = i / SHADES; g!.strokeStyle = water; g!.lineWidth = 1; g!.stroke(open[i]);
-      g!.globalAlpha = (0.75 * i) / SHADES; g!.strokeStyle = ink; g!.lineWidth = 1.1; g!.stroke(mirror[i]);
-    }
-    g!.globalAlpha = 1; g!.lineWidth = 1.6;
-    g!.beginPath();
+    const surface = new Path2D();
     for (let c = 0; c < cols; c++) {
       const x = Math.min(W, c * CELL);
-      g!.lineTo(x, horizon - (height[c] * 2.2 + level * swell(x, 0) * 0.9) * shore(x));
+      surface.lineTo(x, horizon - (height[c] * 2.2 + level * swell(x, 0) * 0.9) * shore(x));
     }
-    g!.stroke();
-    g!.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const x = lodge.x + (lodge.w * i) / 120;
-      g!.lineTo(x, horizon - lodgeAt(x));
+    const body = new Path2D(surface);
+    body.lineTo(W, H); body.lineTo(0, H); body.closePath();
+    g!.fillStyle = water; g!.fill(body);
+    for (let i = 1; i <= SHADES; i++) {
+      g!.globalAlpha = (0.5 * i) / SHADES; g!.strokeStyle = foam; g!.lineWidth = 1; g!.stroke(open[i]);
+      g!.globalAlpha = (0.75 * i) / SHADES; g!.strokeStyle = foam; g!.lineWidth = 1.1; g!.stroke(mirror[i]);
     }
-    g!.stroke();
+    g!.globalAlpha = 1; g!.lineWidth = 1.6;
+    g!.strokeStyle = ink; g!.stroke(surface);
   }
 
   function frame(now: number) {

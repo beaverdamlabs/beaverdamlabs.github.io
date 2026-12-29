@@ -17,11 +17,13 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #F4F2EC;
+  --paper: var(--day, #F4F2EC);
   --ink: #161614;
   --quiet: #605E57;
-  --rule: #D9D6CC;
-  --water: #8E8B81;
+  --rule: color-mix(in srgb, var(--ink) 13%, var(--paper));
+  --deep: var(--day-deep, #1A2731);
+  --foam: #F1EFE8;
+  --foam-quiet: #A9AFB6;
 
   --text-s: 0.875rem/1.25rem;
   --text-m: 1rem/1.5rem;
@@ -31,6 +33,7 @@
   --lead: 1.5rem/2rem;
   --title: 2rem/2.5rem;
   --hero: 3rem/3.25rem;
+  --pond: 20rem;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -47,7 +50,7 @@
   --mono: ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #161614; --ink: #F4F2EC; --quiet: #A19E95; --rule: #363530; --water: #7C7A71; }
+  :root { --paper: var(--night, #1E1E1C); --ink: #F4F2EC; --quiet: #A19E95; --deep: var(--night-deep, #0D1216); }
 }
 @media (max-width: 700px) {
   :root { --title: 1.75rem/2.25rem; --hero: 2rem/2.25rem; --text-xl: 1.125rem/1.75rem; --s8: 3.5rem; }
@@ -87,21 +90,37 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-t
 .reflection { top: 40%; stroke-width: 1.1; }
 .pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .pond .waterline { position: absolute; left: 0; right: 0; top: 40%; }
-.live svg { visibility: hidden; }
+.live .reflection { visibility: hidden; }
 .live .waterline { opacity: 0; }
-.pond button { position: absolute; right: 0; bottom: 0; padding: var(--s1) 0; font: 400 var(--text-s) var(--font); color: var(--quiet); background: none; border: 0; cursor: pointer; }
-.pond button:hover { color: var(--ink); }
+.pond:not(.live) .scene { background: linear-gradient(transparent 40%, var(--deep) 40%); }
+.pond button { position: absolute; right: 0; bottom: 0; padding: var(--s1) 0; font: 400 var(--text-s) var(--font); color: var(--foam-quiet); background: none; border: 0; cursor: pointer; }
+.pond button:hover { color: var(--foam); }
 
 .opening { position: relative; z-index: 1; pointer-events: none; }
 .opening .lede { max-width: 25rem; text-wrap: balance; }
 /* The pond runs the full width of the window. */
-.pond { height: 20rem; margin: -1rem calc(50% - 50vw) var(--s8); --lodge-x: 50%; --lodge-w: min(21.25rem, 56%); }
+.pond { height: var(--pond); margin: -1rem calc(50% - 50vw) 0; --lodge-x: 50%; --lodge-w: min(17rem, 58%); }
+.pond .reflection { stroke: var(--foam); }
+.pond .lodge { fill: var(--paper); stroke-width: 1.15; stroke-linejoin: round; }
 .scene svg { left: var(--lodge-x); width: var(--lodge-w); }
 .scene path { vector-effect: non-scaling-stroke; }
 .pond button { right: max(var(--s5), calc(50vw - 32.25rem)); }
 
+/* Everything below the waterline on Home. */
+.under {
+  --ink: var(--foam); --paper: var(--deep); --quiet: var(--foam-quiet);
+  --rule: color-mix(in srgb, var(--foam) 22%, var(--deep));
+  color: var(--ink); background: linear-gradient(var(--deep), color-mix(in srgb, var(--deep) 62%, #000));
+  margin: 0 calc(50% - 50vw); padding: var(--s7) max(var(--s5), calc(50vw - 32.25rem)) var(--s8);
+  view-transition-name: under;
+}
+.page:has(.under) { padding-bottom: 0; }
 .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s5); }
-.showcase li { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); }
+.showcase .name { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); }
+.drawing { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.drawing .fine { stroke-width: 1.1; opacity: 0.6; }
+.drawing .moonlight { stroke-width: 1.5; }
+.stars circle { fill: var(--ink); stroke: none; }
 .showcase .name, .lead .name { font: 500 var(--lead) var(--font); letter-spacing: -0.03em; margin-bottom: var(--s2); }
 .showcase .fact { color: var(--quiet); font: 400 var(--text-s) var(--font); margin-top: var(--s4); }
 .showcase .fact::first-letter { text-transform: uppercase; }
@@ -153,10 +172,12 @@ article + p { margin-top: var(--s7); }
 }
 
 @media (min-width: 60rem) {
-  .pond { height: 28rem; margin-top: -8.2rem; --lodge-x: 74%; --lodge-w: min(24rem, 36%); }
+  :root { --pond: 28rem; }
+  .pond { margin-top: -8.2rem; --lodge-x: 74%; --lodge-w: min(24rem, 36%); }
 }
 @media (max-width: 700px) {
-  .pond { margin-top: -3rem; }
+  .pond { margin-top: -2rem; }
+  .pond .lodge { stroke-width: 0.9; }
   .showcase { grid-template-columns: 1fr; }
   .lead { grid-template-columns: 1fr; gap: var(--s4); }
 }
@@ -170,10 +191,18 @@ article + p { margin-top: var(--s7); }
 /* The line is drawn solid here: snapshots of something this thin can drop out. */
 ::view-transition-group(waterline) { background: var(--ink); }
 ::view-transition-image-pair(waterline) { display: none; }
-[data-move='leave']::view-transition-old(pond) { animation: sink 0.42s cubic-bezier(0.5, 0, 0.4, 1) both; transform-origin: 50% 40%; }
-[data-move='leave']::view-transition-group(waterline) { animation-duration: 0.55s; animation-delay: 0.34s; }
-[data-move='leave']::view-transition-new(root) { animation-duration: 0.35s; animation-delay: 0.6s; }
+/* Below the pond the text fades first, then plain water keeps to the pond's edge
+   as both draw in to the waterline. */
+::view-transition-image-pair(under) { background: var(--deep); box-shadow: 0 -1px var(--deep); transform-origin: 50% calc(var(--pond) * -0.6); }
+[data-move='leave']::view-transition-image-pair(under) { animation: sink 0.42s cubic-bezier(0.5, 0, 0.4, 1) 0.1s both; }
+[data-move='leave']::view-transition-old(under) { animation: clear 0.1s both; }
+[data-move='enter']::view-transition-image-pair(under) { animation: sink 0.7s cubic-bezier(0.3, 0, 0.3, 1) 0.45s reverse both; }
+[data-move='enter']::view-transition-new(under) { animation: clear 0.35s 1s reverse both; }
+[data-move='leave']::view-transition-old(pond) { animation: sink 0.42s cubic-bezier(0.5, 0, 0.4, 1) 0.1s both; transform-origin: 50% 40%; }
+[data-move='leave']::view-transition-group(waterline) { animation-duration: 0.55s; animation-delay: 0.44s; }
+[data-move='leave']::view-transition-new(root) { animation-duration: 0.35s; animation-delay: 0.7s; }
 [data-move='enter']::view-transition-group(waterline) { animation-duration: 0.55s; }
 [data-move='enter']::view-transition-new(pond) { animation: sink 0.7s cubic-bezier(0.3, 0, 0.3, 1) 0.45s reverse both; transform-origin: 50% 40%; }
 [data-move='enter']::view-transition-new(root) { animation-duration: 0.4s; animation-delay: 0.4s; }
 @keyframes sink { to { transform: scaleY(0); } }
+@keyframes clear { to { opacity: 0; } }

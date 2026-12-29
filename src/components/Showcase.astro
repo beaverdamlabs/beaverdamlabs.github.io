@@ -1,12 +1,14 @@
 ---
 // Projects on Home, side by side.
 import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
 ---
 <ul class="showcase">
-  {projects.map(({ data }) => (
+  {projects.map(({ id, data }) => (
     <li>
+      <Drawing of={id} />
       <h3 class="name">{data.name}</h3>
       <p>{data.description}</p>
       <p class="fact">{data.status}, {data.year}</p>
