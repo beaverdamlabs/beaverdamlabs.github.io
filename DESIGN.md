@@ -1,7 +1,8 @@
 # Design
 
-Status: **three directions proposed, none chosen.** The design system gets written
-here after one is picked. No site code exists yet.
+Status: **direction C (Allocation) chosen as the base. Four variations of it are in
+section 6, none chosen yet.** The design system gets written here after that. No site
+code exists yet.
 
 ## 1. What we looked at
 
@@ -128,3 +129,68 @@ If you pick C, the best part of B can come with it: museum-label order for proje
   there is none unless you want it.
 - Text contrast of at least 4.5:1 in both modes. The palettes above were checked.
 - Motion limited to short color changes on links, and none under reduced motion.
+
+## 6. Variations on C
+
+Feedback on C: keep it, make it less artsy, make it read as a software lab, and use the
+beaver. So in all four:
+
+- White or near-white pages, one plain sans (Schibsted Grotesk), and Spline Sans Mono
+  for figures. The yellow is gone.
+- The beaver idea comes from what beavers do (build, maintain, hold back water), shown
+  as engineering. No mascot and no wordplay in the copy.
+- The headline is "A two-person software lab. Headquartered in a 1052 sq ft apartment."
+
+Sketches are in `concepts/`. "Sample project" rows and all areas are made up. Light mode
+only; dark palettes come with the design system.
+
+### C1. Memory map
+
+The apartment is an address space. Projects are allocated blocks with a start offset
+(0000, 0320, 0500), and what is left is free space.
+
+- **Software:** the strongest of the four. It is laid out like a real memory map.
+- **Beaver:** only the name.
+- **Color:** `#F7F8F7`, `#111413`, `#59615E`, free-space ruling `#DDE1DE`. No accent.
+- **Risk:** severe, and the offset column needs a moment to understand.
+
+### C2. Gauge (recommended)
+
+The project index is a dam with a staff gauge beside it, the ruled scale painted on dams
+to read the water level. It is marked in square feet, from 0 to 1052. Projects build up
+from the base and water fills the space that is left.
+
+- **Software:** reads as a monitoring readout or a disk-usage chart.
+- **Beaver:** the dam is the layout. Nothing has to be explained or illustrated.
+- **Color:** `#FCFDFC`, `#101514`, `#56625F`, water `#D2E5E1`, waterline `#1F6F66`.
+- **Risk:** the newest project is on top and the oldest at the base, so the order is
+  fixed by date and not by importance.
+
+### C3. Courses
+
+Each project is a log. Its length is how long we worked on it, its thickness is its
+area, and the stack is the dam. A plain table sits underneath.
+
+- **Software:** reads as a Gantt or flame chart.
+- **Beaver:** the most literal dam, still a chart.
+- **Color:** `#FFFFFF`, `#15130F`, `#645F55`, log `#5B4632`.
+- **Risk:** needs start and end dates, is poor on phones, and is one brown bar until
+  there are several projects.
+
+### C4. Field station
+
+The lab recorded the way a biologist records a beaver site: habitat, population,
+structures. The drawing is a section through a lodge, with the chamber marked 1052 sq ft.
+
+- **Software:** the weakest. Only the project table says it.
+- **Beaver:** the strongest.
+- **Color:** `#FFFFFF`, `#17201C`, `#5A6660`, lodge `#E6E3DA`, water `#2C6E8F`.
+- **Risk:** closest to a joke, and area no longer decides the layout.
+
+### Recommendation
+
+**C2 for the site, with C4's record on the About page.** C2 joins the area, the dam and
+the software in one device. The habitat and population list would describe the facility
+well, once, away from the index.
+
+For a mark: three stacked bars of unequal length, a dam in section. It works at 16 px.
