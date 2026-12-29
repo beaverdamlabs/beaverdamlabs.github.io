@@ -1,0 +1,427 @@
+{
+ "open": [
+  [
+   "2025-07-11",
+   "stargazr",
+   "Initial commit"
+  ],
+  [
+   "2025-07-11",
+   "stargazr",
+   "Added production api base url"
+  ],
+  [
+   "2025-07-11",
+   "stargazr",
+   "Fixed bug where public/index.html not found"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Improved recommendations and added zipcode input"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Fixed formatting and added map functionality"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Updated dark sky zone data"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Fixed bug where designation breaks when null"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Better mobile responsiveness and error handling"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Fixed bug where map doesn't load if user only supplies zipcode"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Added my buymeacoffee link"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Deleted unnecessary footer element"
+  ],
+  [
+   "2025-07-13",
+   "stargazr",
+   "Updated footer layout"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added sorting and animation functionality"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added expandable cards that can be selected to view best times"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed glitchy animation bug"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Animated time cards"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added configurable days selector for stargazing recommendations"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed bug where clicking \"show more\" would reanimate the hint"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added emoji favicon"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added meta tags"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added manifest and fixed meta bugs"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Deleted react-snap"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed OG image"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Clean up files and made README concise"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added source code link"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Rebranded to Stargazr"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed title styling issue"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added weather forecasts with caching"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed caching issues and improved UI with weather"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added sky quality filtering when sorting by distance"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed bug where card title stays truncated when expanding card"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed mobile responsiveness issue with filter dropdown"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed overly permissive CORS policy"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added security headers, rate limiting, and input validation"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed rate limiting bug"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added Vercel analytics"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Updated dark sky zones data"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Added UI support for longer dark sky zone descriptions"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Fixed UI styling alignment issue"
+  ],
+  [
+   "2025-07-14",
+   "stargazr",
+   "Improved location state management"
+  ],
+  [
+   "2025-07-15",
+   "stargazr",
+   "Updated UI wording and added speed insights"
+  ],
+  [
+   "2025-07-16",
+   "stargazr",
+   "Removed example env file"
+  ],
+  [
+   "2025-07-16",
+   "stargazr",
+   "Changed zipcode label to clarify that it is US only"
+  ],
+  [
+   "2025-07-16",
+   "stargazr",
+   "Created LICENSE"
+  ],
+  [
+   "2025-07-16",
+   "stargazr",
+   "Added security features with logging"
+  ],
+  [
+   "2025-07-16",
+   "stargazr",
+   "Fixed MutableHeaders pop() AttributeError in security middleware"
+  ],
+  [
+   "2025-07-18",
+   "stargazr",
+   "Fixed click to expand function to work when clicked anywhere in…"
+  ],
+  [
+   "2025-08-10",
+   "stargazr",
+   "Updated moon phase calculation logic"
+  ],
+  [
+   "2025-08-10",
+   "stargazr",
+   "Added lunation based moon calculations"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Rebuild stargazing forecast with hourly scoring and a 30-night…"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Remove unused frontend imports so CI builds pass"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Keep recommendation cards working against the previous API vers…"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Lead with the answer: best night hero, 30-night chart, hour-by-…"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Rebuild the frontend in a minimal black and white design"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Cache each night's sun and moon by place and date"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Add tonight's moon: a small realistic icon that opens a large 3…"
+  ],
+  [
+   "2026-12-19",
+   "stargazr",
+   "Show why weather fails, back off when refused, and fix dotted l…"
+  ],
+  [
+   "2026-12-20",
+   "stargazr",
+   "Replace the star favicon and old share image with the moon"
+  ],
+  [
+   "2026-12-20",
+   "stargazr",
+   "Link Buy me a coffee to the full address; the coff.ee short lin…"
+  ],
+  [
+   "2026-12-27",
+   "aislepath",
+   "The shortest walk through a store for a shopping list"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Propose three design directions"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add four variations on the allocation direction"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Write the design system"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Set up astro"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add the mark, icons and typeface"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add project, people and note content"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add the live pond"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add pages, layout and styles"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add page checks and lighthouse script"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Deploy to github pages"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add readme"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Remove early concept sketches"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Use the beaverdamlabs name and hide empty bios"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add the first post template and unlisted notes"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Update summary and content in building-out-1052-sq-ft.md"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Add aislepath and stargazr"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Keep aislepath on the Projects page only"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "List shipped projects too"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Full-width water, equal projects and a lead note"
+  ],
+  [
+   "2026-12-29",
+   "this site",
+   "Underwater page, stick lodge, project drawings and light by the…"
+  ],
+  [
+   "2026-12-29",
+   "aislepath",
+   "Move to the beaverdamlabs organization"
+  ],
+  [
+   "2026-12-29",
+   "aislepath",
+   "Build the Docker image from source in the README"
+  ],
+  [
+   "2026-12-29",
+   "stargazr",
+   "Point the source link to the beaverdamlabs organization"
+  ],
+  [
+   "2026-12-29",
+   "stargazr",
+   "Deploy from the beaverdamlabs organization"
+  ]
+ ],
+ "closed": {
+  "tattoo": 50
+ }
+}

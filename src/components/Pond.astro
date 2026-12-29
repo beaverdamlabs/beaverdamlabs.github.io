@@ -1,7 +1,13 @@
 ---
 // The lodge is a drawing. Its still reflection loads first, and is all that shows
 // without JavaScript; the script then puts live water in its place.
-import { profile, sticks, LODGE_MAX as W, LODGE_RISE, REFLECTION } from '../lib/lodge';
+import { getSticks } from '../lib/sticks';
+import { profile, heap, LODGE_MAX as W, LODGE_RISE, REFLECTION } from '../lib/lodge';
+const all = getSticks();
+// Past 400 sticks the oldest are buried, but still counted.
+const seen = all.slice(-400), shapes = heap(seen.length);
+const count = `${all.length} sticks so far. One for every commit.`;
+const grow = Math.min(1.35, Math.pow(all.length / 150, 0.35)).toFixed(3);
 const H = W * LODGE_RISE, D = H * REFLECTION;
 const lines = Array.from({ length: 17 }, (_, i) => {
   const y = D * Math.pow((i + 1) / 18, 1.4);
@@ -9,20 +15,22 @@ const lines = Array.from({ length: 17 }, (_, i) => {
   return { y, a: inside[0], b: inside.at(-1)!, o: 0.75 - 0.35 * (i / 17) };
 });
 ---
-<div class="pond" data-pond>
-  <div class="scene" aria-hidden="true">
-    <svg class="lodge" viewBox={`0 0 ${W} ${H}`}>
-      <clipPath id="above"><rect x="-60" y="-60" width={W + 120} height={H + 60} /></clipPath>
-      <g clip-path="url(#above)">{sticks().map((d) => <path d={d} />)}</g>
-    </svg>
-    <svg class="reflection" viewBox={`0 0 ${W} ${D}`}>
+<div class="pond" data-pond style={`--grow: ${grow}`}>
+  <div class="scene">
+    <svg class="reflection" aria-hidden="true" viewBox={`0 0 ${W} ${D}`}>
       {lines.map((l) => <path d={`M${l.a} ${l.y.toFixed(1)}H${l.b}`} opacity={l.o.toFixed(2)} />)}
     </svg>
-    <canvas></canvas>
+    <canvas aria-hidden="true"></canvas>
+    <svg class="lodge" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="A beaver lodge built of sticks">
+      <clipPath id="above"><rect x="-60" y="-60" width={W + 120} height={H + 60} /></clipPath>
+      <g clip-path="url(#above)">{seen.map((s, i) => <path d={shapes[i]} data-label={s} />)}</g>
+    </svg>
   </div>
   <div class="waterline"></div>
+  <p class="count">{count}</p>
   <button type="button" hidden>Pause</button>
 </div>
 <script>
   import '../scripts/pond';
+  import '../scripts/lodge';
 </script>

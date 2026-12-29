@@ -99,9 +99,12 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-t
 .opening { position: relative; z-index: 1; pointer-events: none; }
 .opening .lede { max-width: 25rem; text-wrap: balance; }
 /* The pond runs the full width of the window. */
-.pond { height: var(--pond); margin: -1rem calc(50% - 50vw) 0; --lodge-x: 50%; --lodge-w: min(17rem, 58%); }
+.pond { height: var(--pond); margin: -1rem calc(50% - 50vw) 0; --lodge-x: 50%; --lodge-w: min(17rem * var(--grow), 62%); }
 .pond .reflection { stroke: var(--foam); }
-.pond .lodge { fill: var(--paper); stroke-width: 1.15; stroke-linejoin: round; }
+.pond .lodge { fill: var(--paper); stroke-width: 1; stroke-linejoin: round; pointer-events: none; }
+.lodge path { pointer-events: all; }
+.lodge .held { fill: var(--ink); }
+.count { position: absolute; left: max(var(--s5), calc(50vw - 32.25rem)); bottom: 0; padding: var(--s1) 0; max-width: calc(100vw - 8rem); font: 400 var(--text-s) var(--font); color: var(--foam-quiet); }
 .scene svg { left: var(--lodge-x); width: var(--lodge-w); }
 .scene path { vector-effect: non-scaling-stroke; }
 .pond button { right: max(var(--s5), calc(50vw - 32.25rem)); }
@@ -173,11 +176,11 @@ article + p { margin-top: var(--s7); }
 
 @media (min-width: 60rem) {
   :root { --pond: 28rem; }
-  .pond { margin-top: -8.2rem; --lodge-x: 74%; --lodge-w: min(24rem, 36%); }
+  .pond { margin-top: -8.2rem; --lodge-x: 74%; --lodge-w: min(24rem * var(--grow), 36%); }
 }
 @media (max-width: 700px) {
   .pond { margin-top: -2rem; }
-  .pond .lodge { stroke-width: 0.9; }
+  .pond .lodge { stroke-width: 0.7; }
   .showcase { grid-template-columns: 1fr; }
   .lead { grid-template-columns: 1fr; gap: var(--s4); }
 }

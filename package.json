@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "node scripts/check.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "sticks": "node scripts/sticks.mjs"
   },
   "dependencies": {
     "astro": "7.5.3"

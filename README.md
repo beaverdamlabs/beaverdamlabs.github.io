@@ -18,6 +18,14 @@ pnpm build      # builds to dist/
 Add an entry to `src/data/projects.yaml`. Home lists the active and shipped ones, except those with
 `home: false`; Projects lists all.
 
+## The lodge
+
+The lodge on Home has one stick for every commit, leaving out merges and bots.
+`scripts/sticks.mjs` collects the commits into `src/data/sticks.json`, and runs on
+every deploy and once a day. Private projects only add to the count: their messages and
+dates are never saved. Counting them needs a `LAB_TOKEN` secret, a fine-grained token with
+read-only access to their contents; without it, the saved count is used.
+
 ## Write a note
 
 Add a Markdown file to `src/notes/`. The file name becomes the address.

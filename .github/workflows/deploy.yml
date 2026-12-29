@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 9 * * *' # once a day, so the lodge keeps up with new commits
   workflow_dispatch:
 
 permissions:
@@ -19,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Count the sticks
+        run: node scripts/sticks.mjs || echo "Using the saved count"
+        env:
+          # LAB_TOKEN can read the private projects. Without it, their saved counts are used.
+          GITHUB_TOKEN: ${{ secrets.LAB_TOKEN || github.token }}
       - uses: withastro/action@v6
         with:
           package-manager: pnpm@12.31.0

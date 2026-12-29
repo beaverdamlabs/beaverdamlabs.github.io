@@ -12,9 +12,11 @@ Earlier directions and why they were dropped are in this file's git history.
 2. **The waterline carries through.** It becomes the rule under the menu on other pages.
 3. **The beaver appears once,** as the mark in the header.
 4. **Say it plainly.** No wordplay, no field-guide labels, no slogans.
-5. **Drawings are thin line work,** in the hand of the mark. Projects on Home get one each,
+5. **The lodge is the lab's own work.** One stick for every commit, so it grows. Pointing at
+   a stick or tapping it says which. Nothing else counts as a stick.
+6. **Drawings are thin line work,** in the hand of the mark. Projects on Home get one each,
    at equal size.
-6. **Nothing decorative moves,** except the water.
+7. **Nothing decorative moves,** except the water.
 
 ## Color
 
