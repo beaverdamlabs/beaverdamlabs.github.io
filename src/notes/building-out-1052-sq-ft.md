@@ -1,20 +1,18 @@
 ---
 title: "Building Out 1052 Sq Ft"
-summary: "[TODO: one line on what this is about]"
+summary: "The Inception of Beaver Dam Labs"
 date: 2026-12-29
-authors: [vasu, shravan]
+authors: [vasu]
 ---
 
-[TODO: Start at the moment something happened. Where were you, and what was said? Skip the background.]
+The apartment is in Durham and it is 1052 square feet. Shravan and I live there, and we both have 9-to-5 jobs writing software, so by the time we get to our own projects it is night and we are in the living room with the TV on. It plays nature videos, mainly.
 
-[TODO: What was going on? Give the reader only what they need to follow along.]
+On December 28th I had just come out of the shower and we had nothing planned. We went out for a little while, and when we came back the evening had slowed down and there seemed to be room for some creativity.
 
-## [TODO: a subheading, or delete this line]
+Shravan said we should make something of value. He wanted it to give us a sense of purpose, but he also wanted it to be fun and to pass the time. We are both engineers and software is the thing we know how to make, so it was going to be software.
 
-[TODO: The middle. What did you try, notice or argue about? Use real names, numbers and things people said.]
+I had been trying to get a tattoo. One artist had written in her Instagram bio that her DMs were flooded and she was overwhelmed. The requests come to artists from everywhere, in DMs and emails and texts, and somebody has to sit down and sort through them. We thought we could make one place for all of it to go.
 
-> [TODO: something one of you actually said, or delete this line]
+We needed a name. I said _Beaver Dam_.
 
-[TODO: What do you think now that you didn't before?]
-
-[TODO: Stop when the point is made. No summary needed.]
+We worked until eleven. That was yesterday. Tonight the TV will be on again, and some animal will be crossing a river, and we will be under it with our laptops open, building.
