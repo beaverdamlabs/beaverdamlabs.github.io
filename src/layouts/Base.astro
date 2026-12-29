@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import Beaver from '../components/Beaver.astro';
+import { getNotes } from '../lib/notes';
+
+interface Props { title?: string; description?: string; home?: boolean }
+const { title, description = 'A two-person software lab, run from an apartment.', home = false } = Astro.props;
+const fullTitle = title ? `${title} | Beaver Dam Labs` : 'Beaver Dam Labs';
+const url = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { href: '/projects/', label: 'Projects' },
+  // Notes joins the menu once something is published.
+  ...((await getNotes()).length ? [{ href: '/notes/', label: 'Notes' }] : []),
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F2EC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161614" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Tells the page transition whether we are leaving the pond or returning to it.
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition || !window.navigation?.activation?.from) return;
+        const from = new URL(navigation.activation.from.url).pathname, to = location.pathname;
+        if (from === to) return;
+        const root = document.documentElement;
+        root.dataset.move = from === '/' ? 'leave' : to === '/' ? 'enter' : 'within';
+        e.viewTransition.finished.finally(() => delete root.dataset.move);
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="/" aria-current={home ? 'page' : undefined}><Beaver />Beaver Dam Labs</a>
+        <nav aria-label="Main">
+          {nav.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+        </nav>
+      </header>
+      {!home && <div class="waterline"></div>}
+      <main id="main" tabindex="-1"><slot /></main>
+    </div>
+  </body>
+</html>

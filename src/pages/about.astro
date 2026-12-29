@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { people } from '../data/people';
+---
+<Base title="About" description="Beaver Dam Labs is Vasu Menon and Shravan Romy.">
+  <h1>About</h1>
+  <div class="prose">
+    <p>Beaver Dam Labs is Vasu Menon and Shravan Romy. We share an apartment and build software in it: side projects, small products and the occasional business.</p>
+    {Object.values(people).map((p) => <><h2>{p.name}</h2><p>{p.bio}</p></>)}
+    <p class="imprint">This site is set in Geist, built with Astro and hosted on GitHub Pages. The pond on the home page is drawn live in your browser.</p>
+  </div>
+</Base>

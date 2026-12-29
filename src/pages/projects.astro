@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+const projects = await getCollection('projects');
+---
+<Base title="Projects" description="Everything Beaver Dam Labs is working on, has shipped or has put away.">
+  <h1>Projects</h1>
+  <ProjectList projects={projects} />
+</Base>
