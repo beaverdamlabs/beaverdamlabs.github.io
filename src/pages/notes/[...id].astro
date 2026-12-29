@@ -1,30 +1,29 @@
 ---
-// The notes index and every note. With nothing published, neither is built.
+// The notes index and every note. The index is only built once a note is listed.
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import NoteList from '../../components/NoteList.astro';
-import { byline, getNotes, isoDate, longDate } from '../../lib/notes';
+import { byline, getNotePages, getNotes, isoDate, longDate } from '../../lib/notes';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
-  if (!notes.length) return [];
   return [
-    { params: { id: undefined }, props: { notes } },
-    ...notes.map((note) => ({ params: { id: note.id }, props: { note } })),
+    ...(notes.length ? [{ params: { id: undefined }, props: { notes } }] : []),
+    ...(await getNotePages()).map((note) => ({ params: { id: note.id }, props: { note, listed: notes.length > 0 } })),
   ];
 }
-interface Props { note?: CollectionEntry<'notes'>; notes?: CollectionEntry<'notes'>[] }
-const { note, notes } = Astro.props;
+interface Props { note?: CollectionEntry<'notes'>; listed?: boolean; notes?: CollectionEntry<'notes'>[] }
+const { note, listed, notes } = Astro.props;
 const Content = note && (await render(note)).Content;
 ---
 {note && Content ? (
-  <Base title={note.data.title} description={note.data.summary}>
+  <Base title={note.data.title} description={note.data.summary} noindex={note.data.unlisted}>
     <article>
       <h1>{note.data.title}</h1>
       <p class="credit">By <span>{byline(note)}</span><br /><time datetime={isoDate(note.data.date)}>{longDate(note.data.date)}</time></p>
       <div class="prose post"><Content /></div>
     </article>
-    <p><a href="/notes/">All notes</a></p>
+    {listed && <p><a href="/notes/">All notes</a></p>}
   </Base>
 ) : (
   <Base title="Lab notes" description="Writing by Vasu Menon and Shravan Romy, on anything.">

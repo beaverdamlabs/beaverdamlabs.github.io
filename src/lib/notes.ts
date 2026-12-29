@@ -4,8 +4,12 @@ import { people } from '../data/people';
 // Drafts show while running locally, never in a normal build.
 const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 
+// Every note that gets a page, unlisted ones included.
+export const getNotePages = () => getCollection('notes', ({ data }) => showDrafts || !data.draft);
+
+// The notes shown in lists.
 export async function getNotes() {
-  const notes = await getCollection('notes', ({ data }) => showDrafts || !data.draft);
+  const notes = (await getNotePages()).filter(({ data }) => showDrafts || !data.unlisted);
   return notes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

@@ -3,8 +3,8 @@ import '../styles/global.css';
 import Beaver from '../components/Beaver.astro';
 import { getNotes } from '../lib/notes';
 
-interface Props { title?: string; description?: string; home?: boolean }
-const { title, description = 'A two-person software lab, run from an apartment.', home = false } = Astro.props;
+interface Props { title?: string; description?: string; home?: boolean; noindex?: boolean }
+const { title, description = 'A two-person software lab, run from an apartment.', home = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | Beaver Dam Labs` : 'Beaver Dam Labs';
 const url = new URL(Astro.url.pathname, Astro.site);
 
@@ -24,6 +24,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     <meta name="viewport" content="width=device-width" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

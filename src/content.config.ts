@@ -23,7 +23,8 @@ const notes = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     authors: z.array(z.enum(authors)).min(1),
-    draft: z.boolean().default(false),
+    draft: z.boolean().default(false), // never published
+    unlisted: z.boolean().default(false), // published, but only reachable by its link
   }),
 });
 

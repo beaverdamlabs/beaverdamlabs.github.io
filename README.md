@@ -33,8 +33,11 @@ draft: true
 Write here.
 ```
 
-Drafts only show in `pnpm dev`. Delete the `draft` line to publish. Notes appears in the
-menu once at least one note is published.
+- `draft: true`: only shows in `pnpm dev`.
+- `unlisted: true`: online, but only for people with the link.
+- Neither line: published and listed. Notes joins the menu with the first one.
+
+This repository is public, so anything pushed here can be read, drafts included.
 
 ## Edit the About page
 
