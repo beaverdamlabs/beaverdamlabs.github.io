@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.check/
+.DS_Store
+# Design previews, kept locally
+concepts/
