@@ -7,10 +7,12 @@ const { projects, heading: Heading = 'h2' } = Astro.props;
   {projects.map(({ data }) => (
     <li class="project">
       <Heading class="name">{data.name}</Heading>
-      <p class="description">
-        {data.description}
-        {data.links.map((l) => <><br /><a href={l.url}>{l.label}</a></>)}
-      </p>
+      <div class="description">
+        <p>{data.description}</p>
+        {data.links.length > 0 && (
+          <p class="links">{data.links.map((l) => <a href={l.url} aria-label={l.label === 'Source' ? `Source of ${data.name}` : undefined}>{l.label}</a>)}</p>
+        )}
+      </div>
       <p class="status">{data.status}</p>
       <p class="year">{data.year}</p>
     </li>

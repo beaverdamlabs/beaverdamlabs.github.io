@@ -102,6 +102,8 @@ section > h2 { margin-bottom: var(--s4); }
 .project { grid-template-columns: 12.5rem 1fr 6rem auto; }
 .status, .year, time, .byline, .credit { color: var(--quiet); }
 .status::first-letter { text-transform: uppercase; }
+.links { display: flex; gap: var(--s4); margin-top: var(--s2); font: 400 var(--text-s) var(--font); color: var(--quiet); }
+.links a:hover { color: var(--ink); }
 .note { grid-template-columns: 12.5rem 1fr; }
 .byline { font: 400 var(--text-s) var(--font); margin-top: var(--s2); }
 
