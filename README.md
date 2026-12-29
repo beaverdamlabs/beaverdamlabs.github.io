@@ -1,4 +1,4 @@
-# beaverdam-labs.github.io
+# beaverdamlabs.github.io
 
 The site for Beaver Dam Labs. Static pages built with [Astro](https://astro.build).
 The design rules are in [DESIGN.md](DESIGN.md).
