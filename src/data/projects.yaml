@@ -1,0 +1,9 @@
+# One entry per project. The order here is the order on the site.
+# status: active, shipped, archived or idea
+# links:  optional list of { label, url }
+- id: tattoo
+  name: tattoo
+  description: One link in bio. Booking for tattoo artists.
+  status: active
+  year: 2026
+  links: []
