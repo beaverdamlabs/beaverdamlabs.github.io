@@ -39,13 +39,14 @@ self-hosted file, cut down to Latin. Code uses the visitor's system mono.
 | --- | --- | --- | --- |
 | `--text-s` | 14 / 20 | Bylines in lists, small print, Pause | |
 | `--text-m` | 16 / 24 | Body, menu | |
-| `--label` | 18 / 24 | Lab name, project and note names | lab name 16 / 24 |
+| `--label` | 18 / 24 | Lab name, names in lists | lab name 16 / 24 |
 | `--text-l` | 18 / 30 | Note text | |
 | `--text-xl` | 20 / 32 | Introductions, section headings | 18 / 28 |
+| `--lead` | 24 / 32 | Project and note names on the home page | |
 | `--title` | 32 / 40 | Page titles | 28 / 36 |
-| `--statement` | 40 / 48 | The sentence on the home page | 28 / 36 |
+| `--hero` | 48 / 52 | The sentence on the home page | 32 / 36 |
 
-Letter spacing: -3% on titles and the lab name (as in the wordmark), -2% on smaller
+Letter spacing: -4% on the home page sentence, -3% on titles and the lab name (as in the wordmark), -2% on smaller
 headings, none on text.
 
 ## Space and grid
@@ -56,9 +57,12 @@ headings, none on text.
 
 - Page: 1080 px at most, with 24 px at the sides.
 - Lists: a 200 px first column (name or date), then the description.
-- Reading column: 640 px. The home page sentence: 760 px.
-- One breakpoint, at 700 px. Below it, lists stack and the menu goes under the name.
-- Pond: 320 px tall, 240 px on phones. The waterline sits at 40% of its height.
+- Reading column: 640 px. The home page sentence: 640 px.
+- Below 700 px, lists stack and the menu goes under the name. From 960 px, the lodge
+  stands to the right of the home page sentence instead of under it.
+- Home: projects sit side by side at equal size, then the newest note with its first
+  paragraph.
+- Pond: the full width of the window, 448 px tall, 320 px below 960 px. The waterline sits at 40% of its height.
 
 ## Lines
 

@@ -1,0 +1,19 @@
+---
+// The newest note on Home, with its opening lines.
+import type { CollectionEntry } from 'astro:content';
+import { byline, isoDate, longDate, opening } from '../lib/notes';
+interface Props { note: CollectionEntry<'notes'> }
+const { note } = Astro.props;
+const href = `/notes/${note.id}/`;
+---
+<article class="lead">
+  <div>
+    <time datetime={isoDate(note.data.date)}>{longDate(note.data.date)}</time>
+    <p class="byline">By {byline(note)}</p>
+  </div>
+  <div>
+    <h3 class="name"><a href={href}>{note.data.title}</a></h3>
+    <p class="start">{opening(note)}</p>
+    <p class="more"><a href={href} aria-label={`Keep reading ${note.data.title}`}>Keep reading</a></p>
+  </div>
+</article>

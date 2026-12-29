@@ -20,3 +20,7 @@ export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
 export const longDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// The first paragraph as plain text.
+export const opening = (note: CollectionEntry<'notes'>) =>
+  (note.body ?? '').trim().split(/\n\s*\n/)[0].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ');

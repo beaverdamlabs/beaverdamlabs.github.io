@@ -28,8 +28,9 @@
   --label: 1.125rem/1.5rem;
   --text-l: 1.125rem/1.875rem;
   --text-xl: 1.25rem/2rem;
+  --lead: 1.5rem/2rem;
   --title: 2rem/2.5rem;
-  --statement: 2.5rem/3rem;
+  --hero: 3rem/3.25rem;
 
   --s1: 0.25rem;
   --s2: 0.5rem;
@@ -49,12 +50,12 @@
   :root { --paper: #161614; --ink: #F4F2EC; --quiet: #A19E95; --rule: #363530; --water: #7C7A71; }
 }
 @media (max-width: 700px) {
-  :root { --title: 1.75rem/2.25rem; --statement: 1.75rem/2.25rem; --text-xl: 1.125rem/1.75rem; --s8: 3.5rem; }
+  :root { --title: 1.75rem/2.25rem; --hero: 2rem/2.25rem; --text-xl: 1.125rem/1.75rem; --s8: 3.5rem; }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { font: 400 var(--text-m) var(--font); }
+body { overflow-x: clip; font: 400 var(--text-m) var(--font); }
 ul { list-style: none; }
 h1, h2, h3 { font-weight: 500; }
 h1 { font: 500 var(--title) var(--font); letter-spacing: -0.03em; text-wrap: balance; margin: var(--s8) 0 var(--s5); }
@@ -76,7 +77,7 @@ nav a { padding: var(--s1) 0; text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 0.4em; }
 
 .waterline { height: var(--line); background: var(--ink); view-transition-name: waterline; }
-.statement { font: 500 var(--statement) var(--font); max-width: 47.5rem; margin-bottom: var(--s4); }
+.statement { font: 500 var(--hero) var(--font); letter-spacing: -0.04em; max-width: 40rem; margin-bottom: var(--s4); }
 .lede { font: 400 var(--text-xl) var(--font); color: var(--quiet); }
 
 .pond { position: relative; height: 20rem; margin: var(--s7) 0; }
@@ -86,10 +87,28 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-t
 .reflection { top: 40%; stroke-width: 1.1; }
 .pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .pond .waterline { position: absolute; left: 0; right: 0; top: 40%; }
-.live svg { display: none; }
+.live svg { visibility: hidden; }
 .live .waterline { opacity: 0; }
 .pond button { position: absolute; right: 0; bottom: 0; padding: var(--s1) 0; font: 400 var(--text-s) var(--font); color: var(--quiet); background: none; border: 0; cursor: pointer; }
 .pond button:hover { color: var(--ink); }
+
+.opening { position: relative; z-index: 1; pointer-events: none; }
+.opening .lede { max-width: 25rem; text-wrap: balance; }
+/* The pond runs the full width of the window. */
+.pond { height: 20rem; margin: -1rem calc(50% - 50vw) var(--s8); --lodge-x: 50%; --lodge-w: min(21.25rem, 56%); }
+.scene svg { left: var(--lodge-x); width: var(--lodge-w); }
+.scene path { vector-effect: non-scaling-stroke; }
+.pond button { right: max(var(--s5), calc(50vw - 32.25rem)); }
+
+.showcase { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s5); }
+.showcase li { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); }
+.showcase .name, .lead .name { font: 500 var(--lead) var(--font); letter-spacing: -0.03em; margin-bottom: var(--s2); }
+.showcase .fact { color: var(--quiet); font: 400 var(--text-s) var(--font); margin-top: var(--s4); }
+.showcase .fact::first-letter { text-transform: uppercase; }
+
+.lead { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); display: grid; grid-template-columns: 12.5rem 1fr; }
+.lead .start { max-width: 40rem; }
+.lead .more { margin-top: var(--s4); }
 
 section + section { margin-top: var(--s8); }
 section > h2 { margin-bottom: var(--s4); }
@@ -128,10 +147,18 @@ article + p { margin-top: var(--s7); }
   .brand { gap: var(--s2); font: 500 var(--text-m) var(--font); }
   .beaver { width: 2.75rem; height: 1.875rem; }
   nav { width: 100%; }
-  .pond { height: 15rem; margin: var(--s4) 0 var(--s7); }
   .project { grid-template-columns: 1fr auto auto; gap: var(--s1) var(--s3); }
   .project .description { grid-column: 1 / -1; grid-row: 2; }
   .note { grid-template-columns: 1fr; gap: var(--s1); }
+}
+
+@media (min-width: 60rem) {
+  .pond { height: 28rem; margin-top: -8.2rem; --lodge-x: 74%; --lodge-w: min(24rem, 36%); }
+}
+@media (max-width: 700px) {
+  .pond { margin-top: -3rem; }
+  .showcase { grid-template-columns: 1fr; }
+  .lead { grid-template-columns: 1fr; gap: var(--s4); }
 }
 
 /* Between pages: the lodge sinks, and its waterline becomes the rule under the menu. */
@@ -140,8 +167,9 @@ article + p { margin-top: var(--s7); }
 }
 ::view-transition-group(*) { animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
-[data-move='leave']::view-transition-old(waterline), [data-move='enter']::view-transition-new(waterline) { display: none; }
-[data-move='leave']::view-transition-new(waterline), [data-move='enter']::view-transition-old(waterline) { animation: none; }
+/* The line is drawn solid here: snapshots of something this thin can drop out. */
+::view-transition-group(waterline) { background: var(--ink); }
+::view-transition-image-pair(waterline) { display: none; }
 [data-move='leave']::view-transition-old(pond) { animation: sink 0.42s cubic-bezier(0.5, 0, 0.4, 1) both; transform-origin: 50% 40%; }
 [data-move='leave']::view-transition-group(waterline) { animation-duration: 0.55s; animation-delay: 0.34s; }
 [data-move='leave']::view-transition-new(root) { animation-duration: 0.35s; animation-delay: 0.6s; }

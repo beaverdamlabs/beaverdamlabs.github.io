@@ -1,0 +1,18 @@
+---
+// Projects on Home, side by side.
+import type { CollectionEntry } from 'astro:content';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+---
+<ul class="showcase">
+  {projects.map(({ data }) => (
+    <li>
+      <h3 class="name">{data.name}</h3>
+      <p>{data.description}</p>
+      <p class="fact">{data.status}, {data.year}</p>
+      {data.links.length > 0 && (
+        <p class="links">{data.links.map((l) => <a href={l.url} aria-label={l.label === 'Source' ? `Source of ${data.name}` : undefined}>{l.label}</a>)}</p>
+      )}
+    </li>
+  ))}
+</ul>

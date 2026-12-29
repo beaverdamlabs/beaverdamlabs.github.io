@@ -1,26 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pond from '../components/Pond.astro';
-import ProjectList from '../components/ProjectList.astro';
-import NoteList from '../components/NoteList.astro';
+import Showcase from '../components/Showcase.astro';
+import LeadNote from '../components/LeadNote.astro';
 import { getNotes } from '../lib/notes';
 import { getProjects } from '../lib/projects';
 
 const projects = (await getProjects()).filter(({ data }) => ['active', 'shipped'].includes(data.status) && data.home);
-const notes = (await getNotes()).slice(0, 2);
+const [note] = await getNotes();
 ---
 <Base home>
-  <h1 class="statement">A two-person software lab, run from an apartment.</h1>
-  <p class="lede">We use it for side projects, small products and the occasional business.</p>
+  <div class="opening">
+    <h1 class="statement">A two-person software lab, run from an apartment.</h1>
+    <p class="lede">We use it for side projects, small products and the occasional business.</p>
+  </div>
   <Pond />
   <section>
     <h2>Projects</h2>
-    <ProjectList projects={projects} heading="h3" />
+    <Showcase projects={projects} />
   </section>
-  {notes.length > 0 && (
+  {note && (
     <section>
       <h2>Lab notes</h2>
-      <NoteList notes={notes} heading="h3" />
+      <LeadNote note={note} />
     </section>
   )}
   <section>

@@ -1,10 +1,10 @@
 // Live water for the home page. A small wave simulation on a grid, drawn as fine
 // lines that are only visible where the water moves or reflects the lodge.
-import { profile, LODGE_MAX, LODGE_SHARE, LODGE_RISE, HORIZON, REFLECTION } from '../lib/lodge';
+import { profile, LODGE_RISE, HORIZON, REFLECTION } from '../lib/lodge';
 
-const CELL = 5; // px between grid columns
+const FINE = 5; // px between grid columns, wider on wide screens
 const ROWS = 56; // grid rows, near the lodge to near the viewer
-const LINES = 32; // lines drawn across the water
+const LINES = 40; // lines drawn across the water
 const SHADES = 20; // steps of line opacity
 const STEP = 1 / 60; // seconds per simulation step
 const CYCLE = 12; // seconds for one ebb and flow
@@ -23,7 +23,7 @@ function start(root: HTMLElement) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const dark = matchMedia('(prefers-color-scheme: dark)');
 
-  let W = 0, H = 0, horizon = 0, deep = 0, cols = 0;
+  let CELL = FINE, W = 0, H = 0, horizon = 0, deep = 0, cols = 0;
   let height = new Float32Array(0), speed = new Float32Array(0), damping = new Float32Array(0);
   let lodge = { x: 0, w: 0, h: 0 };
   let ink = '', water = '';
@@ -47,8 +47,10 @@ function start(root: HTMLElement) {
     g!.setTransform(dpr, 0, 0, dpr, 0, 0);
     horizon = Math.round(H * HORIZON) + 0.5;
     deep = H - horizon - 6;
-    const w = Math.min(LODGE_MAX, W * LODGE_SHARE);
-    lodge = { w, h: w * LODGE_RISE, x: (W - w) / 2 };
+    // The still drawing sets where the lodge stands.
+    const still = root.querySelector('.lodge')!.getBoundingClientRect(), w = still.width;
+    lodge = { w, h: w * LODGE_RISE, x: still.left - box.left };
+    CELL = Math.max(FINE, W / 300);
     cols = Math.ceil(W / CELL) + 1;
     height = new Float32Array(cols * ROWS);
     speed = new Float32Array(cols * ROWS);
