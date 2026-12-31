@@ -68,7 +68,7 @@ headings, none on text.
 - Reading column: 640 px. The home page sentence: 640 px.
 - Below 700 px, lists stack and the menu goes under the name. From 960 px, the lodge
   stands to the right of the home page sentence instead of under it.
-- Home: projects sit side by side at equal size, then the newest note with its first
+- Home: projects sit side by side at equal size (one alone has its words beside the drawing), then the newest note with its first
   paragraph.
 - Pond: the full width of the window, 448 px tall, 320 px below 960 px. The
   waterline sits at 40% of its height.

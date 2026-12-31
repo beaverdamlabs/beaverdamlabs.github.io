@@ -122,8 +122,6 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-t
 .showcase .name { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); }
 .drawing { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .drawing .fine { stroke-width: 1.1; opacity: 0.6; }
-.drawing .moonlight { stroke-width: 1.5; }
-.stars circle { fill: var(--ink); stroke: none; }
 .showcase .name, .lead .name { font: 500 var(--lead) var(--font); letter-spacing: -0.03em; margin-bottom: var(--s2); }
 .showcase .fact { color: var(--quiet); font: 400 var(--text-s) var(--font); margin-top: var(--s4); }
 .showcase .fact::first-letter { text-transform: uppercase; }
@@ -131,6 +129,14 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-t
 .lead { border-top: var(--hair) solid var(--rule); padding-top: var(--s5); display: grid; grid-template-columns: 12.5rem 1fr; }
 .lead .start { max-width: 40rem; }
 .lead .more { margin-top: var(--s4); }
+
+@media (min-width: 701px) {
+  /* A project on its own: the drawing on the left, the words beside it. */
+  .showcase > :only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; column-gap: var(--s5); border-top: var(--hair) solid var(--rule); padding-top: var(--s5); }
+  .showcase > :only-child .drawing { grid-row: 1 / 5; }
+  .showcase > :only-child .name { border: 0; padding: 0; }
+  .showcase > :only-child > :not(.drawing) { grid-column: 2; }
+}
 
 section + section { margin-top: var(--s8); }
 section > h2 { margin-bottom: var(--s4); }

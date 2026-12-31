@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const ORG = 'beaverdamlabs', FILE = 'src/data/sticks.json';
-const PUBLIC = { stargazr: 'stargazr', aislepath: 'aislepath', 'beaverdamlabs.github.io': 'this site' };
+const PUBLIC = { 'beaverdamlabs.github.io': 'this site' };
 const PRIVATE = { tattoo: 'tattoo' };
 const headers = { accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) };
 
